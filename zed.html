@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zed Sky Lounge Café — Howrah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #060608;
+  --charcoal: #0e0e14;
+  --deep: #13121a;
+  --card: #15141d;
+  --blue: #00d4ff;
+  --pink: #ff2d78;
+  --violet: #b44fff;
+  --gold: #c9a84c;
+  --white: #f0eef8;
+  --muted: #8a88a0;
+  --border: rgba(180,79,255,0.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:2px;}
+
+/* CURSOR */
+*, *::before, *::after {cursor:default;}
+a, button {cursor:pointer!important;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 4rem;
+  transition:all .5s ease;
+}
+nav.scrolled{
+  background:rgba(6,6,8,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:.9rem 4rem;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;letter-spacing:.08em;
+  background:linear-gradient(135deg,var(--white) 30%,var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-decoration:none;
+}
+.nav-logo span{color:var(--violet);-webkit-text-fill-color:var(--violet);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;
+  background:var(--blue);transform:scaleX(0);transition:transform .3s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:.65rem 1.6rem;border-radius:2px;text-decoration:none;
+  transition:opacity .3s, transform .3s;
+}
+.nav-cta:hover{opacity:.85;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:0;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:all .3s;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(180,79,255,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 50%, rgba(0,212,255,.1) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 80% 30%, rgba(255,45,120,.08) 0%, transparent 50%),
+    linear-gradient(180deg, #06060a 0%, #0d0b14 50%, #060608 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(180,79,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180,79,255,.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 100%, black, transparent);
+}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(80px);
+  animation:float 8s ease-in-out infinite;
+}
+.orb-1{width:500px;height:500px;background:rgba(180,79,255,.12);bottom:-100px;left:-100px;animation-delay:0s;}
+.orb-2{width:400px;height:400px;background:rgba(0,212,255,.08);top:-50px;right:0;animation-delay:-3s;}
+.orb-3{width:300px;height:300px;background:rgba(255,45,120,.08);top:40%;right:20%;animation-delay:-5s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);}}
+
+.hero-content{
+  position:relative;z-index:2;text-align:center;
+  max-width:860px;padding:2rem;
+  animation:heroIn 1.2s ease forwards;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.8rem;
+  font-size:.7rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:2rem;
+  animation:heroIn 1.2s .2s both;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';flex:1;height:1px;background:var(--blue);opacity:.4;width:40px;}
+.hero-eyebrow span{white-space:nowrap;}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,9vw,8rem);
+  font-weight:300;line-height:.95;letter-spacing:-.01em;
+  margin-bottom:1.5rem;
+  animation:heroIn 1.2s .35s both;
+}
+.hero-title em{font-style:italic;color:var(--violet);}
+.hero-title .glow-text{
+  background:linear-gradient(135deg,#fff 20%,var(--violet) 60%,var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.hero-sub{
+  font-size:1rem;font-weight:300;color:var(--muted);
+  letter-spacing:.06em;line-height:1.7;
+  max-width:460px;margin:0 auto 3rem;
+  animation:heroIn 1.2s .5s both;
+}
+
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:heroIn 1.2s .65s both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:.9rem 2.4rem;border-radius:2px;text-decoration:none;
+  position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--pink),var(--violet));
+  opacity:0;transition:opacity .4s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 60px rgba(180,79,255,.4);}
+.btn-primary:hover::before{opacity:1;}
+.btn-primary span{position:relative;z-index:1;}
+
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.2);
+  color:var(--white);font-family:'DM Sans',sans-serif;
+  font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  padding:.9rem 2.4rem;border-radius:2px;text-decoration:none;
+  transition:border-color .3s,color .3s,background .3s;
+}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,212,255,.05);}
+
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  opacity:.5;animation:fadeInUp 1s 1.2s both;
+}
+.scroll-line{width:1px;height:60px;background:linear-gradient(var(--violet),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.8);}50%{opacity:1;transform:scaleY(1);}}
+.scroll-text{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+@keyframes fadeInUp{from{opacity:0;transform:translate(-50%,20px);}to{opacity:.5;transform:translate(-50%,0);}}
+
+/* ── SECTION SHARED ── */
+section{padding:7rem 4rem;}
+.section-label{
+  font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--violet);margin-bottom:1rem;display:flex;align-items:center;gap:.7rem;
+}
+.section-label::before{content:'';width:30px;height:1px;background:var(--violet);}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,5vw,4rem);
+  font-weight:300;line-height:1.1;
+}
+.section-title em{font-style:italic;color:var(--violet);}
+
+/* ── ABOUT ── */
+#about{background:var(--charcoal);position:relative;overflow:hidden;}
+#about::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,79,255,.08),transparent 70%);
+}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+  align-items:center;max-width:1200px;margin:0 auto;
+}
+.about-visual{position:relative;}
+.about-img-wrap{
+  position:relative;border-radius:4px;overflow:hidden;
+  aspect-ratio:4/5;
+  background:linear-gradient(135deg,var(--deep),#1a0a2e);
+}
+.about-img-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 70%,rgba(180,79,255,.3),transparent 60%),
+    radial-gradient(ellipse at 70% 20%,rgba(0,212,255,.15),transparent 50%);
+  z-index:1;
+}
+.about-img-inner{
+  width:100%;height:100%;
+  background:
+    linear-gradient(180deg,rgba(180,79,255,.05) 0%,rgba(0,0,0,.6) 100%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.01) 0,rgba(255,255,255,.01) 1px,transparent 0,transparent 50%);
+  background-size:auto,20px 20px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:8rem;
+  opacity:.4;
+}
+.about-badge{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  width:120px;height:120px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;z-index:2;
+  box-shadow:0 0 40px rgba(180,79,255,.5);
+}
+.about-badge strong{font-size:2rem;line-height:1;}
+.about-badge span{font-size:.6rem;letter-spacing:.1em;opacity:.8;}
+.about-text{padding-left:1rem;}
+.about-text .section-title{margin-bottom:1.5rem;}
+.about-body{color:var(--muted);font-size:.95rem;line-height:1.9;margin-bottom:2rem;}
+.about-stats{display:flex;gap:2.5rem;margin-top:2.5rem;}
+.stat-item{border-left:2px solid var(--violet);padding-left:1rem;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--white);}
+.stat-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+
+/* ── MENU ── */
+#menu{background:var(--black);position:relative;}
+.menu-header{text-align:center;max-width:600px;margin:0 auto 4rem;}
+.menu-tabs{
+  display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:3.5rem;
+}
+.tab-btn{
+  background:transparent;border:1px solid rgba(255,255,255,.1);
+  color:var(--muted);font-family:'DM Sans',sans-serif;
+  font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  padding:.55rem 1.2rem;border-radius:2px;
+  transition:all .3s;cursor:pointer!important;
+}
+.tab-btn:hover,.tab-btn.active{
+  background:rgba(180,79,255,.15);
+  border-color:var(--violet);color:var(--white);
+}
+.menu-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;max-width:1200px;margin:0 auto;
+}
+.menu-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  transition:transform .4s ease,border-color .4s,box-shadow .4s;
+  cursor:default;
+}
+.menu-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(180,79,255,.4);
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 40px rgba(180,79,255,.1);
+}
+.menu-card-img{
+  height:180px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a0a2e,#0a0a1a);
+}
+.menu-card-img .food-emoji{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  background:radial-gradient(circle at center,rgba(180,79,255,.15),transparent 70%);
+}
+.menu-card-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(0deg,var(--card) 0%,transparent 50%);
+}
+.menu-card-body{padding:1.4rem;}
+.menu-card-name{
+  font-family:'Syne',sans-serif;font-size:.95rem;font-weight:600;
+  margin-bottom:.4rem;letter-spacing:.02em;
+}
+.menu-card-desc{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
+.menu-card-footer{display:flex;align-items:center;justify-content:space-between;}
+.menu-price{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;
+  color:var(--violet);font-weight:400;
+}
+.menu-tag{
+  font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .7rem;border-radius:20px;
+  background:rgba(0,212,255,.1);color:var(--blue);border:1px solid rgba(0,212,255,.2);
+}
+.menu-tag.hot{background:rgba(255,45,120,.1);color:var(--pink);border-color:rgba(255,45,120,.2);}
+.menu-tag.new{background:rgba(180,79,255,.1);color:var(--violet);border-color:rgba(180,79,255,.2);}
+.menu-cat{display:none;}
+.menu-cat.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--charcoal);position:relative;overflow:hidden;}
+#experience::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--violet),transparent);
+}
+.exp-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;max-width:1100px;margin:3.5rem auto 0;
+}
+.exp-card{
+  position:relative;padding:2.5rem;
+  border:1px solid var(--border);border-radius:4px;
+  background:linear-gradient(135deg,rgba(255,255,255,.02),rgba(255,255,255,.005));
+  overflow:hidden;transition:border-color .4s,transform .4s;
+}
+.exp-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 0% 0%,rgba(180,79,255,.08),transparent 60%);
+  opacity:0;transition:opacity .4s;
+}
+.exp-card:hover{border-color:rgba(180,79,255,.3);transform:translateY(-4px);}
+.exp-card:hover::before{opacity:1;}
+.exp-icon{font-size:2.5rem;margin-bottom:1.2rem;}
+.exp-title{
+  font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;
+  margin-bottom:.7rem;letter-spacing:.02em;
+}
+.exp-desc{font-size:.85rem;color:var(--muted);line-height:1.8;}
+.exp-card.featured{
+  grid-column:span 2;
+  display:flex;gap:3rem;align-items:center;
+  background:linear-gradient(135deg,rgba(180,79,255,.08),rgba(255,45,120,.05));
+  border-color:rgba(180,79,255,.2);
+}
+.exp-card.featured .exp-content{flex:1;}
+.exp-card.featured .exp-visual{
+  flex:1;height:200px;border-radius:4px;
+  background:linear-gradient(135deg,rgba(180,79,255,.2),rgba(255,45,120,.1));
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;opacity:.7;
+}
+
+/* ── GALLERY ── */
+#gallery{background:var(--black);}
+.gallery-intro{max-width:500px;margin-bottom:3.5rem;}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(3,200px);
+  gap:1rem;max-width:1200px;margin:0 auto;
+}
+.gallery-item{
+  border-radius:4px;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#1a0a2e,#0a0a1a);
+  transition:transform .4s;
+}
+.gallery-item:hover{transform:scale(1.02);}
+.gallery-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.7));
+  opacity:0;transition:opacity .4s;
+}
+.gallery-item:hover::after{opacity:1;}
+.gallery-item .gal-emoji{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;
+  transition:transform .4s;
+}
+.gallery-item:hover .gal-emoji{transform:scale(1.1);}
+.gallery-item .gal-bg{
+  position:absolute;inset:0;
+}
+.gi-1{grid-column:span 2;grid-row:span 2;background:linear-gradient(135deg,rgba(180,79,255,.25),rgba(0,0,0,.8));}
+.gi-2{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(0,0,0,.8));}
+.gi-3{background:linear-gradient(135deg,rgba(255,45,120,.2),rgba(0,0,0,.8));}
+.gi-4{grid-column:span 2;background:linear-gradient(135deg,rgba(180,79,255,.15),rgba(255,45,120,.1),rgba(0,0,0,.8));}
+.gi-5{background:linear-gradient(135deg,rgba(255,45,120,.2),rgba(0,0,0,.8));}
+.gi-6{background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(0,0,0,.8));}
+.gi-7{grid-column:span 2;background:linear-gradient(135deg,rgba(0,212,255,.15),rgba(180,79,255,.1),rgba(0,0,0,.8));}
+
+/* ── TESTIMONIALS ── */
+#testimonials{
+  background:var(--charcoal);
+  position:relative;overflow:hidden;
+}
+#testimonials::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,79,255,.05),transparent 70%);
+  pointer-events:none;
+}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;max-width:1100px;margin:3.5rem auto 0;
+}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:2rem;border-radius:4px;position:relative;
+  transition:border-color .4s,transform .4s;
+}
+.testi-card:hover{border-color:rgba(180,79,255,.3);transform:translateY(-4px);}
+.testi-quote{
+  font-family:'Cormorant Garamond',serif;font-size:4rem;
+  line-height:.6;color:var(--violet);opacity:.4;margin-bottom:.5rem;
+}
+.testi-text{font-size:.88rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:1.5rem;}
+.testi-author{display:flex;align-items:center;gap:.8rem;}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.testi-name{font-size:.85rem;font-weight:600;}
+.testi-meta{font-size:.7rem;color:var(--muted);}
+.testi-stars{color:var(--gold);font-size:.9rem;margin-bottom:.3rem;}
+
+/* ── EVENTS ── */
+#events{background:var(--black);}
+.events-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;max-width:1100px;margin:3.5rem auto 0;
+}
+.event-card{
+  border:1px solid var(--border);border-radius:4px;overflow:hidden;
+  transition:transform .4s,border-color .4s;
+}
+.event-card:hover{transform:translateY(-6px);border-color:rgba(180,79,255,.3);}
+.event-card-top{
+  padding:2rem;position:relative;overflow:hidden;
+}
+.event-card-top::before{
+  content:'';position:absolute;inset:0;
+  transition:opacity .4s;opacity:0;
+}
+.event-card:nth-child(1) .event-card-top{background:linear-gradient(135deg,rgba(0,212,255,.15),rgba(0,0,0,.3));}
+.event-card:nth-child(2) .event-card-top{background:linear-gradient(135deg,rgba(180,79,255,.15),rgba(255,45,120,.1));}
+.event-card:nth-child(3) .event-card-top{background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(180,79,255,.1));}
+.event-icon{font-size:2.5rem;margin-bottom:1rem;}
+.event-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.event-desc{font-size:.82rem;color:var(--muted);line-height:1.7;}
+.event-card-bottom{
+  padding:1.2rem 2rem;background:rgba(255,255,255,.03);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.event-time{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.event-badge{
+  font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.3rem .8rem;border-radius:20px;
+}
+.badge-blue{background:rgba(0,212,255,.15);color:var(--blue);border:1px solid rgba(0,212,255,.3);}
+.badge-violet{background:rgba(180,79,255,.15);color:var(--violet);border:1px solid rgba(180,79,255,.3);}
+.badge-gold{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.3);}
+
+/* ── CONTACT ── */
+#contact{background:var(--charcoal);position:relative;overflow:hidden;}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;max-width:1100px;margin:0 auto;align-items:start;
+}
+.contact-info{padding-top:1rem;}
+.contact-info .section-title{margin-bottom:1rem;}
+.contact-body{color:var(--muted);font-size:.9rem;line-height:1.8;margin-bottom:2.5rem;}
+.contact-items{display:flex;flex-direction:column;gap:1.2rem;margin-bottom:2.5rem;}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;}
+.contact-item-icon{
+  width:40px;height:40px;border-radius:4px;flex-shrink:0;
+  background:rgba(180,79,255,.1);border:1px solid rgba(180,79,255,.2);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.contact-item-text strong{display:block;font-size:.8rem;font-weight:600;margin-bottom:.2rem;}
+.contact-item-text span{font-size:.82rem;color:var(--muted);}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;
+  letter-spacing:.08em;padding:.8rem 1.8rem;border-radius:2px;
+  transition:transform .3s,box-shadow .3s;
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(37,211,102,.3);}
+.contact-form{
+  background:var(--card);border:1px solid var(--border);
+  padding:2.5rem;border-radius:4px;
+}
+.form-title{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;
+  margin-bottom:1.8rem;letter-spacing:.02em;
+}
+.form-group{margin-bottom:1.2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+label{
+  display:block;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem;
+}
+input,select,textarea{
+  width:100%;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);color:var(--white);
+  font-family:'DM Sans',sans-serif;font-size:.88rem;
+  padding:.8rem 1rem;border-radius:2px;
+  transition:border-color .3s,box-shadow .3s;outline:none;
+  appearance:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(180,79,255,.4);
+  box-shadow:0 0 0 3px rgba(180,79,255,.08);
+}
+select option{background:var(--deep);}
+textarea{resize:vertical;min-height:100px;}
+.form-submit{
+  width:100%;background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:.82rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  padding:1rem;border-radius:2px;cursor:pointer!important;
+  transition:opacity .3s,transform .3s,box-shadow .3s;margin-top:.5rem;
+}
+.form-submit:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 15px 40px rgba(180,79,255,.3);}
+
+/* ── MAP MOCK ── */
+.map-placeholder{
+  background:var(--deep);border:1px solid var(--border);border-radius:4px;
+  height:200px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:.8rem;margin-bottom:2rem;
+  position:relative;overflow:hidden;
+}
+.map-placeholder::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(180,79,255,.03) 0,rgba(180,79,255,.03) 1px,transparent 0,transparent 40px),
+    repeating-linear-gradient(90deg,rgba(180,79,255,.03) 0,rgba(180,79,255,.03) 1px,transparent 0,transparent 40px);
+}
+.map-pin{font-size:2rem;position:relative;z-index:1;animation:pinBounce 2s ease-in-out infinite;}
+@keyframes pinBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.map-addr{font-size:.8rem;color:var(--muted);text-align:center;position:relative;z-index:1;line-height:1.5;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:3rem 4rem 2rem;
+}
+.footer-top{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:3rem;flex-wrap:wrap;gap:2rem;
+}
+.footer-brand{max-width:280px;}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;
+  background:linear-gradient(135deg,var(--white),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.8rem;
+}
+.footer-brand-text{font-size:.82rem;color:var(--muted);line-height:1.7;}
+.footer-links{display:flex;gap:4rem;flex-wrap:wrap;}
+.footer-col h5{
+  font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--white);margin-bottom:1.2rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem;}
+.footer-col a{font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .3s;}
+.footer-col a:hover{color:var(--violet);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.05);padding-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:.75rem;color:var(--muted);}
+.footer-social{display:flex;gap:1rem;}
+.social-icon{
+  width:36px;height:36px;border-radius:4px;
+  border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;text-decoration:none;
+  transition:border-color .3s,background .3s;
+}
+.social-icon:hover{border-color:var(--violet);background:rgba(180,79,255,.1);}
+
+/* ── NEON DIVIDER ── */
+.neon-divider{
+  height:1px;max-width:1200px;margin:0 auto;
+  background:linear-gradient(90deg,transparent,var(--violet),var(--pink),transparent);
+  opacity:.3;
+}
+
+.gallery-item img{transition:transform .5s ease,opacity .4s;}
+.gallery-item:hover img{transform:scale(1.06);opacity:1;}
+.gallery-item{overflow:hidden;}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+/* ── MOBILE MENU ── */
+.mobile-nav{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(6,6,8,.98);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;
+  color:var(--white);text-decoration:none;transition:color .3s;
+}
+.mobile-nav a:hover{color:var(--violet);}
+.mobile-close{
+  position:absolute;top:2rem;right:2rem;background:none;border:none;
+  color:var(--white);font-size:1.5rem;cursor:pointer!important;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  nav.scrolled{padding:.8rem 1.5rem;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  section{padding:5rem 1.5rem;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem;}
+  .about-visual{display:none;}
+  .exp-grid{grid-template-columns:1fr;}
+  .exp-card.featured{grid-column:span 1;flex-direction:column;gap:1.5rem;}
+  .exp-card.featured .exp-visual{width:100%;}
+  .testi-grid,.events-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}
+  .gi-1,.gi-4,.gi-7{grid-column:span 2;}
+  .footer-top{flex-direction:column;}
+  .footer-links{gap:2rem;}
+  .menu-cat.active{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Zed<em style="font-style:normal;-webkit-text-fill-color:var(--violet);color:var(--violet)"> Sky</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#events">Events</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Reserve a Table</a>
+  <button class="hamburger" id="hamburger" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#menu" class="mobile-link">Menu</a>
+  <a href="#experience" class="mobile-link">Experience</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#events" class="mobile-link">Events</a>
+  <a href="#contact" class="mobile-link" style="color:var(--violet)">Reserve</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span>Howrah's Premier Rooftop Destination</span></div>
+    <h1 class="hero-title">
+      <span class="glow-text">Elevate</span><br>
+      Your <em>Evenings</em>
+    </h1>
+    <p class="hero-sub">Where the city skyline becomes your backdrop and every night is an experience worth remembering.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><span>Book a Table</span></a>
+      <a href="#menu" class="btn-ghost">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <div class="about-img-inner">🌆</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(180,79,255,.15),rgba(255,45,120,.08));z-index:0;border-radius:4px;"></div>
+        <!-- Neon light streaks -->
+        <div style="position:absolute;top:20%;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(0,212,255,.5),transparent);z-index:2;transform:rotate(-5deg);"></div>
+        <div style="position:absolute;top:60%;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(180,79,255,.4),transparent);z-index:2;transform:rotate(3deg);"></div>
+      </div>
+      <div class="about-badge">
+        <strong>Est.</strong>
+        <span>2024</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title reveal">Where the Sky<br><em>Meets the Scene</em></h2>
+      <p class="about-body reveal">
+        Zed Sky Lounge Café was born from a vision — to create a sanctuary above the ordinary. Perched atop Howrah, we offer more than just food and drinks; we offer a feeling. From the moment you step onto our rooftop, the city transforms into a canvas of lights just for you.
+      </p>
+      <p class="about-body reveal">
+        Our curated menu blends global cuisine with local soul, while our ambience is crafted to perfection — neon glows, ambient beats, hookah clouds, and company that makes every night unforgettable. This is not just a café. This is your sky-high escape.
+      </p>
+      <div class="about-stats reveal">
+        <div class="stat-item">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Seats Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">60+</div>
+          <div class="stat-label">Menu Items</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5★</div>
+          <div class="stat-label">Rated Vibe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div class="section-label" style="justify-content:center;">Curated for You</div>
+    <h2 class="section-title" style="margin-bottom:.8rem;">The <em>Sky Menu</em></h2>
+    <p style="color:var(--muted);font-size:.9rem;line-height:1.7;">Crafted with passion, plated with precision. Every dish is a journey.</p>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" data-cat="starters">Starters</button>
+    <button class="tab-btn" data-cat="pizza">Gourmet Pizza</button>
+    <button class="tab-btn" data-cat="pasta">Pasta & Mains</button>
+    <button class="tab-btn" data-cat="asian">Asian Bowls</button>
+    <button class="tab-btn" data-cat="burgers">Burgers</button>
+    <button class="tab-btn" data-cat="desserts">Desserts</button>
+    <button class="tab-btn" data-cat="drinks">Signature Drinks</button>
+  </div>
+
+  <!-- STARTERS -->
+  <div class="menu-cat active" id="cat-starters">
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍗</div></div><div class="menu-card-body"><div class="menu-card-name">Crispy Sky Chicken</div><div class="menu-card-desc">Double-fried chicken tenders with chipotle mayo and pickle crumble</div><div class="menu-card-footer"><span class="menu-price">₹340</span><span class="menu-tag hot">🔥 Bestseller</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍟</div></div><div class="menu-card-body"><div class="menu-card-name">Loaded Sky Fries</div><div class="menu-card-desc">Truffle-seasoned fries with cheddar drizzle, jalapeños & sour cream</div><div class="menu-card-footer"><span class="menu-price">₹260</span><span class="menu-tag">Classic</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🥗</div></div><div class="menu-card-body"><div class="menu-card-name">Rooftop Bruschetta</div><div class="menu-card-desc">Grilled sourdough with heirloom tomatoes, basil oil & aged balsamic</div><div class="menu-card-footer"><span class="menu-price">₹280</span><span class="menu-tag new">New</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🧆</div></div><div class="menu-card-body"><div class="menu-card-name">Spiced Lamb Kofta</div><div class="menu-card-desc">Minced lamb skewers with harissa yogurt and pomegranate seeds</div><div class="menu-card-footer"><span class="menu-price">₹380</span><span class="menu-tag hot">Chef's Pick</span></div></div></div>
+  </div>
+
+  <!-- PIZZA -->
+  <div class="menu-cat" id="cat-pizza">
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍕</div></div><div class="menu-card-body"><div class="menu-card-name">Zed Signature Lamb</div><div class="menu-card-desc">Slow-cooked lamb, caramelised onion, mint chutney on wood-fired base</div><div class="menu-card-footer"><span class="menu-price">₹580</span><span class="menu-tag hot">🔥 Must Try</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🫕</div></div><div class="menu-card-body"><div class="menu-card-name">Truffle Mushroom</div><div class="menu-card-desc">Wild mushroom blend, truffle oil, taleggio, fresh thyme</div><div class="menu-card-footer"><span class="menu-price">₹520</span><span class="menu-tag new">Premium</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍕</div></div><div class="menu-card-body"><div class="menu-card-name">Margherita Royale</div><div class="menu-card-desc">San Marzano tomatoes, buffalo mozzarella, fresh basil, evoo</div><div class="menu-card-footer"><span class="menu-price">₹420</span><span class="menu-tag">Classic</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🌶️</div></div><div class="menu-card-body"><div class="menu-card-name">Spicy Fusion BBQ</div><div class="menu-card-desc">Grilled chicken, smoky BBQ, caramelised pineapple, ghost chilli drizzle</div><div class="menu-card-footer"><span class="menu-price">₹540</span><span class="menu-tag hot">🔥 Spicy</span></div></div></div>
+  </div>
+
+  <!-- PASTA -->
+  <div class="menu-cat" id="cat-pasta">
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍝</div></div><div class="menu-card-body"><div class="menu-card-name">Saffron Prawn Tagliatelle</div><div class="menu-card-desc">Tiger prawns, saffron cream, cherry tomatoes, garlic-white wine reduction</div><div class="menu-card-footer"><span class="menu-price">₹620</span><span class="menu-tag hot">🔥 Signature</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🫙</div></div><div class="menu-card-body"><div class="menu-card-name">Black Truffle Risotto</div><div class="menu-card-desc">Arborio rice, parmesan, black truffle shavings, wild mushroom jus</div><div class="menu-card-footer"><span class="menu-price">₹580</span><span class="menu-tag new">Premium</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍜</div></div><div class="menu-card-body"><div class="menu-card-name">Lamb Ragu Pappardelle</div><div class="menu-card-desc">Slow-braised lamb ragù, pecorino, fresh herbs, rustic tomato sugo</div><div class="menu-card-footer"><span class="menu-price">₹560</span><span class="menu-tag">Chef's Pick</span></div></div></div>
+  </div>
+
+  <!-- ASIAN -->
+  <div class="menu-cat" id="cat-asian">
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍜</div></div><div class="menu-card-body"><div class="menu-card-name">Thai Red Curry Bowl</div><div class="menu-card-desc">Coconut-lemongrass broth, seasonal greens, jasmine rice, kaffir lime</div><div class="menu-card-footer"><span class="menu-price">₹460</span><span class="menu-tag hot">🔥 Fan Fave</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🥢</div></div><div class="menu-card-body"><div class="menu-card-name">Teriyaki Chicken Bowl</div><div class="menu-card-desc">Grilled teriyaki chicken, steamed rice, sesame, pickled cucumber</div><div class="menu-card-footer"><span class="menu-price">₹420</span><span class="menu-tag">Classic</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍱</div></div><div class="menu-card-body"><div class="menu-card-name">Dragon Roll Bowl</div><div class="menu-card-desc">Sushi-grade tuna, avocado, ponzu, sriracha mayo, pickled ginger</div><div class="menu-card-footer"><span class="menu-price">₹520</span><span class="menu-tag new">New</span></div></div></div>
+  </div>
+
+  <!-- BURGERS -->
+  <div class="menu-cat" id="cat-burgers">
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍔</div></div><div class="menu-card-body"><div class="menu-card-name">The Zed Stack</div><div class="menu-card-desc">Double smash patty, gruyère, caramelised onion jam, truffle aioli</div><div class="menu-card-footer"><span class="menu-price">₹480</span><span class="menu-tag hot">🔥 Legend</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🥪</div></div><div class="menu-card-body"><div class="menu-card-name">Rooftop Club Sandwich</div><div class="menu-card-desc">Triple-decker with grilled chicken, crispy bacon, avocado, dijon</div><div class="menu-card-footer"><span class="menu-price">₹380</span><span class="menu-tag">Classic</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🌯</div></div><div class="menu-card-body"><div class="menu-card-name">Spiced Lamb Wrap</div><div class="menu-card-desc">Slow-cooked lamb shawarma, garlic sauce, pickled veg, in toasted flatbread</div><div class="menu-card-footer"><span class="menu-price">₹360</span><span class="menu-tag new">New</span></div></div></div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="menu-cat" id="cat-desserts">
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍮</div></div><div class="menu-card-body"><div class="menu-card-name">Violet Velvet Fondant</div><div class="menu-card-desc">Warm dark chocolate fondant with lavender ice cream & berry coulis</div><div class="menu-card-footer"><span class="menu-price">₹320</span><span class="menu-tag hot">🔥 Bestseller</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍰</div></div><div class="menu-card-body"><div class="menu-card-name">Sky High Tiramisu</div><div class="menu-card-desc">Classic tiramisu with a coffee-cardamom twist, dusted in 72% cacao</div><div class="menu-card-footer"><span class="menu-price">₹280</span><span class="menu-tag">Classic</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🧁</div></div><div class="menu-card-body"><div class="menu-card-name">Neon Mango Panna Cotta</div><div class="menu-card-desc">Silky vanilla panna cotta, alphonso mango gel, edible gold flakes</div><div class="menu-card-footer"><span class="menu-price">₹300</span><span class="menu-tag new">Premium</span></div></div></div>
+  </div>
+
+  <!-- DRINKS -->
+  <div class="menu-cat" id="cat-drinks">
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🍹</div></div><div class="menu-card-body"><div class="menu-card-name">Electric Violet Sky</div><div class="menu-card-desc">Butterfly pea, elderflower, lemon, sparkling water — turns pink on pour</div><div class="menu-card-footer"><span class="menu-price">₹260</span><span class="menu-tag hot">🔥 Signature</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🥂</div></div><div class="menu-card-body"><div class="menu-card-name">Neon Sunrise Punch</div><div class="menu-card-desc">Fresh mango, passion fruit, chilli rim, basil seeds, tonic water</div><div class="menu-card-footer"><span class="menu-price">₹240</span><span class="menu-tag new">Popular</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">☕</div></div><div class="menu-card-body"><div class="menu-card-name">Midnight Cold Brew</div><div class="menu-card-desc">24-hr cold brew, salted caramel, coconut cream, topped with starlight foam</div><div class="menu-card-footer"><span class="menu-price">₹280</span><span class="menu-tag">Must Have</span></div></div></div>
+    <div class="menu-card"><div class="menu-card-img"><div class="food-emoji">🧃</div></div><div class="menu-card-body"><div class="menu-card-name">Zed Cooler</div><div class="menu-card-desc">Lychee, rose, mint, soda — the house mocktail, light and refreshing</div><div class="menu-card-footer"><span class="menu-price">₹200</span><span class="menu-tag">House Special</span></div></div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">The Zed Experience</div>
+    <h2 class="section-title reveal">More Than Just <em>A Café</em></h2>
+    <div class="exp-grid">
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-icon">🌃</div>
+        <div class="exp-title">Rooftop Seating</div>
+        <div class="exp-desc">Dine under open skies with panoramic views of Howrah's glittering skyline. The perfect setting for every occasion — dates, celebrations, or simply unwinding.</div>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-icon">💨</div>
+        <div class="exp-title">Hookah Lounge</div>
+        <div class="exp-desc">Our curated hookah menu features premium shisha blends in a dedicated lounge zone with plush seating and ambient lighting for ultimate relaxation.</div>
+      </div>
+      <div class="exp-card reveal reveal-delay-1">
+        <div class="exp-icon">🎵</div>
+        <div class="exp-title">Music Nights</div>
+        <div class="exp-desc">From deep house to Bollywood fusion — our weekly music nights feature curated DJ sets and live performances that transform the rooftop into a dance floor.</div>
+      </div>
+      <div class="exp-card reveal reveal-delay-2">
+        <div class="exp-icon">👥</div>
+        <div class="exp-title">Group Hangouts</div>
+        <div class="exp-desc">Planning a squad outing, birthday, or corporate evening? Our group packages include dedicated sections, custom setups, and exclusive deals for your crew.</div>
+      </div>
+      <div class="exp-card featured reveal">
+        <div class="exp-content">
+          <div class="exp-icon">✨</div>
+          <div class="exp-title" style="font-size:1.4rem;">The Full Sky Experience</div>
+          <div class="exp-desc" style="font-size:.9rem;">From the moment you arrive to the final sip, every detail is designed to create a memory. Mood lighting, curated playlists, attentive service — Zed Sky is not just a venue, it's a feeling you'll keep coming back for.</div>
+          <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:1.5rem;"><span>Reserve Now</span></a>
+        </div>
+        <div class="exp-visual">🌆</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="gallery-intro reveal">
+      <div class="section-label">Gallery</div>
+      <h2 class="section-title">Captured <em>Moments</em></h2>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:.6rem;">Real photos from our guests — via Google Maps</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gi-1" style="background:#060610;">
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNG2BJMG3YH93rN0Pfpf3qQggY-xJjWar7y1M_ACG1fPFKrX6bxpwJXxOTo63CK_cYZ40wKL_m6LpXIcSSsPeVjl4qa1kEWcsCvRjHd05tD21T16OvQ-7tqzujA7TYrJW7ZNnPhIl_ZH_zjriuc=s4800-w800-h600" alt="Zed Sky Lounge ambience" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="gallery-item gi-2" style="background:#060610;">
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNGfkynRrNuXdGbQh-Lpc-BETHkUIQAAwJ9lvmWfJX0E458pMrQz26JayX6S44Z2uEHCBWMTWyRAtTKaSw4uMBIFE56vxe_Jx1DN9uFbtRYc-9KGHnsB0c4xC3PUPpQjM8igGmus_VatXWTWQg=s4800-w800-h600" alt="Zed Sky Lounge food" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="gallery-item gi-3" style="background:#060610;">
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNHyXCdKFZ3Z9CjVDl3xr7rkWt2VjdfIKbASZn7yAZ6tHD025GEXkT9zO2lH3nwxW6DKRMTRqFw8bdrEJme4Ww8eechjp1KjCYK7hQkKO8Mx-79n6bV6pwHLYY5qJbzoA-qGJfEd_df0RMGyu4rJuosfxg=s4800-w800-h600" alt="Zed Sky Lounge drinks" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="gallery-item gi-4" style="background:#060610;">
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNElgqTWli1iNVA3C3O6pxd6Sq2tHxYgzW_YCrK94IFkq9Gd4-GQ3jTfyP-fUXXttC6gp0ockuWYSjojSk2pzmBlu5uTpjq9LSA-atKaZJrz_4I53p8NWgRPRqaeue90pbhb1SmpOXmCsuwH_eA=s4800-w800-h600" alt="Zed Sky Lounge seating" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="gallery-item gi-5" style="background:#060610;">
+        <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNE8B3WryYZ9Fs9h0IUmH4QzIcU-SYigAs_cSd8cjZyA3yaqT597AhVJjaOM-RacIE1YATvyiO-gknC9JwJvInQri0UJWzUGl30ZWsu2QMK5JdnSASXsli8yPYDtlxb0nuJQHHxnBWhbJyOR3Cw=s4800-w800-h600" alt="Zed Sky Lounge rooftop" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="gallery-item gi-6" style="background:linear-gradient(135deg,rgba(180,79,255,.3),rgba(0,0,0,.9));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;">
+        <div style="font-size:2rem;">⭐</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--white);">4.2</div>
+        <div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Google Rating</div>
+        <div style="font-size:.72rem;color:var(--muted);">211 Reviews</div>
+      </div>
+      <div class="gallery-item gi-7" style="background:linear-gradient(135deg,rgba(0,212,255,.15),rgba(180,79,255,.2),rgba(0,0,0,.85));display:flex;align-items:center;justify-content:center;flex-direction:column;padding:1.5rem;text-align:center;">
+        <div style="font-size:1.8rem;margin-bottom:.5rem;">📍</div>
+        <div style="font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;margin-bottom:.4rem;">Ramrajatala, Howrah</div>
+        <div style="font-size:.72rem;color:var(--muted);line-height:1.6;">Dr Bholanath Chakraborty Sarani<br>Ichapur More, West Bengal 711104</div>
+        <a href="https://maps.google.com/?cid=16201063376467640811" target="_blank" style="margin-top:.8rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);text-decoration:none;border:1px solid rgba(0,212,255,.3);padding:.3rem .8rem;border-radius:2px;">Open in Maps →</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:1.5rem;letter-spacing:.08em;">Photos via Google Maps contributors · Follow us <a href="https://www.instagram.com/zed_skyloungecafe/" target="_blank" style="color:var(--violet);text-decoration:none;">@zed_skyloungecafe</a> ✦</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <div class="section-label reveal" style="justify-content:center;">What They Say</div>
+    <h2 class="section-title reveal">Real <em>Reviews</em></h2>
+    <p style="color:var(--muted);font-size:.88rem;margin-top:.6rem;margin-bottom:0;">From verified Google Maps visitors</p>
+  </div>
+  <div class="testi-grid" style="max-width:1100px;margin:2rem auto 0;">
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Tag your love and plan a date here! We tried Mix sauce pasta, Zed Classic Grilled Chicken Salad, Smoky tomato pepper soup & mocktails like Bengal Pride and Cinderella. Overall food quality is very good and reasonable.</p>
+      <div class="testi-author"><div class="testi-avatar">T</div><div><div class="testi-name">The Bong Generation</div><div class="testi-meta">Google Review · Verified Visit</div></div></div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">Visited recently — the ambience was definitely the highlight. A great place to relax, hang out, or enjoy an evening with friends. Also quite budget-friendly for hookah. The Bengal Pride mocktail was refreshing and enjoyable.</p>
+      <div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name">Aishiki Dolui</div><div class="testi-meta">Google Review · Verified Visit</div></div></div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">The ambience was awesome — perfect for a relaxing hangout or evening chill with friends. The highlight was definitely the hookah, available at a very affordable price. A nice spot for ambiance and budget-friendly hookah.</p>
+      <div class="testi-author"><div class="testi-avatar">S</div><div><div class="testi-name">Sumita Hazra</div><div class="testi-meta">Google Review · Verified Visit</div></div></div>
+    </div>
+  </div>
+  <!-- Rating badge -->
+  <div style="display:flex;justify-content:center;margin-top:2.5rem;">
+    <a href="https://maps.google.com/?cid=16201063376467640811" target="_blank" style="display:inline-flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--border);padding:1rem 2rem;border-radius:4px;text-decoration:none;transition:border-color .3s;" onmouseover="this.style.borderColor='rgba(180,79,255,.4)'" onmouseout="this.style.borderColor='rgba(180,79,255,0.15)'">
+      <img src="https://www.google.com/favicon.ico" width="20" height="20" alt="Google" style="border-radius:2px;">
+      <div>
+        <div style="font-size:.8rem;font-weight:600;color:var(--white);">4.2 ★ on Google Maps</div>
+        <div style="font-size:.72rem;color:var(--muted);">211 verified reviews · See all →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label reveal">Special Occasions</div>
+    <h2 class="section-title reveal">Events & <em>Offers</em></h2>
+    <div class="events-grid">
+      <div class="event-card reveal reveal-delay-1">
+        <div class="event-card-top">
+          <div class="event-icon">🌅</div>
+          <div class="event-title">Happy Hours</div>
+          <div class="event-desc">All mocktails and starters at 30% off every weekday. The perfect way to unwind after work with your crew in the sky.</div>
+        </div>
+        <div class="event-card-bottom">
+          <span class="event-time">Mon–Fri · 5 PM – 8 PM</span>
+          <span class="event-badge badge-blue">Daily</span>
+        </div>
+      </div>
+      <div class="event-card reveal reveal-delay-2">
+        <div class="event-card-top">
+          <div class="event-icon">🎉</div>
+          <div class="event-title">Sky Saturdays</div>
+          <div class="event-desc">Our flagship weekly night — live DJ sets, special cocktail menus, and a dance floor under the open sky. Howrah's hottest Saturday night.</div>
+        </div>
+        <div class="event-card-bottom">
+          <span class="event-time">Every Saturday · 8 PM onwards</span>
+          <span class="event-badge badge-violet">Weekly</span>
+        </div>
+      </div>
+      <div class="event-card reveal reveal-delay-3">
+        <div class="event-card-top">
+          <div class="event-icon">👑</div>
+          <div class="event-title">Group Royale Package</div>
+          <div class="event-desc">Celebrate in style. Includes dedicated seating, customised decor, hookah, a welcome mocktail round, and complimentary dessert for the birthday star.</div>
+        </div>
+        <div class="event-card-bottom">
+          <span class="event-time">Bookings via WhatsApp only</span>
+          <span class="event-badge badge-gold">Exclusive</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title" style="margin-bottom:1rem;">Reserve Your<br><em>Sky Table</em></h2>
+      <p class="contact-body">Ready for an evening above the ordinary? Reach out via the form, call us, or drop a message on WhatsApp. We'll make sure your experience is nothing short of spectacular.</p>
+      <a href="https://maps.google.com/?cid=16201063376467640811" target="_blank" style="display:block;text-decoration:none;">
+      <div class="map-placeholder" style="cursor:pointer!important;">
+        <div class="map-pin">📍</div>
+        <div class="map-addr">b, 2, Dr Bholanath Chakraborty Sarani<br>Ichapur More, Bantra, Ramrajatala<br>Howrah, West Bengal — 711104</div>
+        <div style="font-size:.68rem;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1;">Open in Google Maps →</div>
+      </div>
+      </a>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-item-icon">⭐</div>
+          <div class="contact-item-text"><strong>Google Rating</strong><span>4.2 / 5 · 211 verified reviews</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text"><strong>Hours</strong><span>Monday – Sunday · 11 AM – 10:30 PM</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text"><strong>Location</strong><span>Ramrajatala, Howrah, West Bengal 711104</span></div>
+        </div>
+      </div>
+      <a href="https://wa.me/919876543210" class="wa-btn">
+        <span style="font-size:1.2rem;">💬</span>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-title">Book a Table ✦</div>
+      <div class="form-group">
+        <div class="form-row">
+          <div><label>First Name</label><input type="text" placeholder="Arjun"></div>
+          <div><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <div class="form-row">
+          <div><label>Date</label><input type="date"></div>
+          <div><label>Time</label><input type="time"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Number of Guests</label>
+        <select>
+          <option value="">Select guests</option>
+          <option>2 Guests</option>
+          <option>3–4 Guests</option>
+          <option>5–8 Guests</option>
+          <option>9–15 Guests</option>
+          <option>16+ Guests (Group Package)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Occasion (Optional)</label>
+        <select>
+          <option value="">Select occasion</option>
+          <option>Birthday Celebration</option>
+          <option>Anniversary</option>
+          <option>Date Night</option>
+          <option>Corporate Event</option>
+          <option>Casual Hangout</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea placeholder="Any special arrangements, dietary needs, or setup requests..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(event)">Confirm Reservation</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Zed Sky Lounge</div>
+      <p class="footer-brand-text">Howrah's premier rooftop lounge destination. Elevate your evenings above the ordinary — food, vibes, and a skyline that never sleeps.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">The Menu</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Events</h5>
+        <ul>
+          <li><a href="#events">Happy Hours</a></li>
+          <li><a href="#events">Sky Saturdays</a></li>
+          <li><a href="#events">Group Packages</a></li>
+          <li><a href="#contact">Private Bookings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="#"><span class="__cf_email__" data-cfemail="c5ada0a9a9aa85bfa0a1b6aebca9aab0aba2a0eba6aaa8">[email&#160;protected]</span></a></li>
+          <li><a href="#">Howrah, West Bengal</a></li>
+          <li><a href="#">Mon–Sun · 11AM–10:30PM</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Zed Sky Lounge Café, Howrah. All rights reserved. Crafted with ✦ and neon.</p>
+    <div class="footer-social">
+      <a href="#" class="social-icon" title="Instagram">📷</a>
+      <a href="#" class="social-icon" title="Facebook">📘</a>
+      <a href="#" class="social-icon" title="WhatsApp">💬</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// NAV SCROLL
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.remove('open');
+});
+document.querySelectorAll('.mobile-link').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+});
+
+// MENU TABS
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.menu-cat').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cat-' + btn.dataset.cat).classList.add('active');
+  });
+});
+
+// REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// FORM SUBMIT
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = '✓ Reservation Confirmed!';
+  btn.style.background = 'linear-gradient(135deg,#25D366,#128C7E)';
+  setTimeout(() => {
+    btn.textContent = 'Confirm Reservation';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// SMOOTH SCROLL for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener
